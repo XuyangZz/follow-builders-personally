@@ -325,6 +325,9 @@ The script outputs a single JSON blob with everything you need:
 - `config` — user's language and delivery preferences
 - `podcasts` — podcast episodes with full transcripts
 - `x` — builders with their recent tweets (text, URLs, bios)
+- `blogs` — new posts from official AI company blogs
+- `topPick` — daily top pick data: `historyCandidates` (never-picked podcasts,
+  blog posts and strong tweets from every earlier day) and `recentlyPicked`
 - `prompts` — the remix instructions to follow
 - `stats` — counts of episodes and tweets
 - `errors` — non-fatal issues (IGNORE these)
@@ -334,8 +337,12 @@ internet connection. Otherwise, use whatever content is in the JSON.
 
 ### Step 3: Check for content
 
-If `stats.podcastEpisodes` is 0 AND `stats.xBuilders` is 0, tell the user:
-"No new updates from your builders today. Check back tomorrow!" Then stop.
+If `stats.podcastEpisodes`, `stats.xBuilders` and `stats.blogPosts` are all 0:
+- If `topPick.enabled` is true and `topPick.historyCandidates` is not empty,
+  deliver only the top pick (Step 4b), with the line "No new updates from your
+  builders today, so here's one from the archive." Then go to Step 5.
+- Otherwise tell the user: "No new updates from your builders today. Check
+  back tomorrow!" Then stop.
 
 ### Step 4: Remix content
 
@@ -358,6 +365,17 @@ Read the prompts from the `prompts` field in the JSON:
 2. Use `name`, `title`, and `url` from the JSON object — NOT from the transcript
 
 Assemble the digest following `prompts.digest_intro`.
+
+### Step 4b: Daily top pick
+
+Skip this step if `topPick.enabled` is false.
+
+Follow `prompts.top_pick`: choose the ONE piece most worth reading across
+today's content and `topPick.historyCandidates`, favouring lasting value over
+news. If the pick is from history, fetch its full content with
+`node top-pick.js get "<id>" <date>` (the only fetch you may run besides the
+prepare script). Put the top pick block at the very top of the digest, before
+the regular sections.
 
 **ABSOLUTE RULES:**
 - NEVER invent or fabricate content. Only use what's in the JSON.
@@ -407,6 +425,12 @@ If delivery fails, show the digest in the terminal as fallback.
 **If "stdout" (default):**
 Just output the digest directly.
 
+**After delivering**, if a top pick was included, record it so it never
+repeats:
+```bash
+cd ${CLAUDE_SKILL_DIR}/scripts && node top-pick.js mark "<id>" 2>/dev/null
+```
+
 ---
 
 ## Configuration Handling
@@ -431,6 +455,12 @@ open an issue at https://github.com/zarazhangrui/follow-builders."
 - "Switch to Telegram/email" → Update `delivery.method` in config.json, guide user through setup if needed
 - "Change my email" → Update `delivery.email` in config.json
 - "Send to this chat instead" → Set `delivery.method` to "stdout"
+
+### Top Pick Changes
+- "Turn off / on the daily top pick" → Set `topPick` to false / true in config.json
+- "Change how the top pick is chosen" → customize `top-pick.md` as described
+  under Prompt Changes below
+- "Show what you've picked so far" → `node top-pick.js list`
 
 ### Prompt Changes
 When a user wants to customize how their digest sounds, copy the relevant prompt

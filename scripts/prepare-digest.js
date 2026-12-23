@@ -4,7 +4,8 @@
 // Follow Builders — Prepare Digest
 // ============================================================================
 // Gathers everything the LLM needs to produce a digest:
-// - Fetches the central feeds (tweets + podcasts)
+// - Fetches the central feeds (tweets + podcasts + blogs)
+// - Fetches top-pick candidates from the history archive (this fork)
 // - Fetches the latest prompts from GitHub
 // - Reads the user's config (language, delivery method)
 // - Outputs a single JSON blob to stdout
@@ -20,23 +21,27 @@ import { readFile, mkdir } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { homedir } from 'os';
+import { RAW_BASE, loadPicked } from './repo.js';
 
 // -- Constants ---------------------------------------------------------------
 
 const USER_DIR = join(homedir(), '.follow-builders');
 const CONFIG_PATH = join(USER_DIR, 'config.json');
 
-const FEED_X_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json';
-const FEED_PODCASTS_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json';
-const FEED_BLOGS_URL = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-blogs.json';
+// This fork mirrors the upstream feeds daily and adds a history archive.
+const FEED_X_URL = `${RAW_BASE}/feed-x.json`;
+const FEED_PODCASTS_URL = `${RAW_BASE}/feed-podcasts.json`;
+const FEED_BLOGS_URL = `${RAW_BASE}/feed-blogs.json`;
+const TOP_PICK_POOL_URL = `${RAW_BASE}/history/top-pick-pool.json`;
 
-const PROMPTS_BASE = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/prompts';
+const PROMPTS_BASE = `${RAW_BASE}/prompts`;
 const PROMPT_FILES = [
   'summarize-podcast.md',
   'summarize-tweets.md',
   'summarize-blogs.md',
   'digest-intro.md',
-  'translate.md'
+  'translate.md',
+  'top-pick.md'
 ];
 
 // -- Fetch helpers -----------------------------------------------------------
@@ -72,12 +77,15 @@ async function main() {
     }
   }
 
-  // 2. Fetch all three feeds
-  const [feedX, feedPodcasts, feedBlogs] = await Promise.all([
+  // 2. Fetch all three feeds, plus the top-pick pool from the history archive
+  const topPickEnabled = config.topPick !== false;
+  const [feedX, feedPodcasts, feedBlogs, pool] = await Promise.all([
     fetchJSON(FEED_X_URL),
     fetchJSON(FEED_PODCASTS_URL),
-    fetchJSON(FEED_BLOGS_URL)
+    fetchJSON(FEED_BLOGS_URL),
+    topPickEnabled ? fetchJSON(TOP_PICK_POOL_URL).catch(() => null) : null
   ]);
+  if (topPickEnabled && !pool) errors.push('Could not fetch top-pick history pool');
 
   if (!feedX) errors.push('Could not fetch tweet feed');
   if (!feedPodcasts) errors.push('Could not fetch podcast feed');
@@ -135,6 +143,25 @@ async function main() {
     }
   }
 
+  // 3b. Top-pick candidates from history: everything in the pool that was
+  // never picked before and is not already in today's feeds.
+  let topPick;
+  if (topPickEnabled) {
+    const picked = await loadPicked();
+    const exclude = new Set(picked.map((p) => p.id));
+    for (const b of feedX?.x || []) for (const t of b.tweets || []) exclude.add(`tweet:${t.id}`);
+    for (const p of feedPodcasts?.podcasts || []) exclude.add(`podcast:${p.guid}`);
+    for (const b of feedBlogs?.blogs || []) exclude.add(`blog:${b.url}`);
+    topPick = {
+      enabled: true,
+      pickedCount: picked.length,
+      recentlyPicked: picked.slice(-14).map((p) => p.id),
+      historyCandidates: (pool?.items || []).filter((i) => !exclude.has(i.id))
+    };
+  } else {
+    topPick = { enabled: false };
+  }
+
   // 4. Build the output — everything the LLM needs in one blob
   const output = {
     status: 'ok',
@@ -144,13 +171,17 @@ async function main() {
     config: {
       language: config.language || 'en',
       frequency: config.frequency || 'daily',
-      delivery: config.delivery || { method: 'stdout' }
+      delivery: config.delivery || { method: 'stdout' },
+      topPick: topPickEnabled
     },
 
     // Content to remix
     podcasts: feedPodcasts?.podcasts || [],
     x: feedX?.x || [],
     blogs: feedBlogs?.blogs || [],
+
+    // Daily top pick: today's content above + these history candidates
+    topPick,
 
     // Stats for the LLM to reference
     stats: {

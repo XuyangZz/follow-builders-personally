@@ -6,6 +6,11 @@
 
 **理念：** 追踪那些真正在做产品、有独立见解的人，而非只会搬运信息的网红。
 
+> **关于这个 fork。** 这是 [zarazhangrui/follow-builders](https://github.com/zarazhangrui/follow-builders) 的个人 fork，在原有每日摘要之上增加了两项功能：
+>
+> - **完整的历史存档。** 上游的 feed 只保留最近一天左右的内容。这个 fork 每天把它们复制下来，保留每一条出现过的推文、播客和博客，最早到 2026 年 3 月（从上游的 git 记录中补回）。详见 [历史存档](#历史存档)。
+> - **每日精选。** 在常规摘要之外，每天从所有建造者的内容里（当天的新内容和全部历史）挑出最值得看的一篇，更看重有长期价值的内容，而不是新闻。详见 [每日精选](#每日精选)。
+
 ## 你会得到什么
 
 每日或每周推送到你常用的通讯工具（Telegram、Discord、WhatsApp 等），包含：
@@ -15,6 +20,7 @@
 - AI 公司官方博客的完整文章（Anthropic Engineering、Claude Blog）
 - 所有原始内容的链接
 - 支持英文、中文或双语版本
+- 置顶的**每日精选**：当天最值得花时间看的一篇，附上为什么值得看和要点
 
 ## 快速开始
 
@@ -83,13 +89,13 @@ Skill 使用纯文本 prompt 文件来控制内容的摘要方式。你可以通
 clawhub install follow-builders
 
 # 或手动安装
-git clone https://github.com/zarazhangrui/follow-builders.git ~/skills/follow-builders
+git clone https://github.com/XuyangZz/follow-builders-personally.git ~/skills/follow-builders
 cd ~/skills/follow-builders/scripts && npm install
 ```
 
 ### Claude Code
 ```bash
-git clone https://github.com/zarazhangrui/follow-builders.git ~/.claude/skills/follow-builders
+git clone https://github.com/XuyangZz/follow-builders-personally.git ~/.claude/skills/follow-builders
 cd ~/.claude/skills/follow-builders/scripts && npm install
 ```
 
@@ -108,6 +114,28 @@ cd ~/.claude/skills/follow-builders/scripts && npm install
 4. 摘要推送到你的通讯工具（或直接在聊天中显示）
 
 查看 [examples/sample-digest.md](examples/sample-digest.md) 了解输出示例。
+
+## 历史存档
+
+上游每天重新生成 feed，回看窗口很短（推文 24 小时，博客 72 小时，播客 14 天），更早的内容就丢了。这个 fork 把它们都留了下来：
+
+- `.github/workflows/sync-upstream.yml` 每天 UTC 6:47 运行，紧跟在上游之后。它把上游的 `feed-*.json` 复制到本仓库，再运行 `scripts/archive-history.js`，把所有新内容追加到 `history/`。不需要任何 API key。
+- `history/YYYY/MM/DD.json`：当天首次出现的完整内容，包括推文、播客文字稿和博客全文。
+- `history/index.json`：每条内容一个简要条目（不含文字稿），用于搜索和查找。
+- `history/top-pick-pool.json`：每日精选的候选清单，包括全部播客和博客，以及互动最高的 200 条有实质内容的推文。
+
+存档是用 `node scripts/archive-history.js --backfill` 从上游 git 记录补回的。原来的抓取任务（`generate-feed.yml`）在这个 fork 里只能手动运行，因为它需要 X 和 pod2txt 的 API key。
+
+## 每日精选
+
+每份摘要的开头都有一篇精选：所有建造者的内容里最值得看的一篇。
+
+- **从哪里挑：** 优先挑当天的新内容。当天没有特别好的，就从历史存档里挑。
+- **怎么挑：** agent 按照 [prompts/top-pick.md](prompts/top-pick.md) 来选。更看重长期价值（一手经验、思考框架、深入讲解、独家数据），跳过发布新闻、跑分、价格等很快过时的内容。点赞数只作参考。
+- **你会看到：** 标题和作者、为什么值得看、3 到 5 个要点，以及原文链接。
+- **不会重复：** 选过的内容记在 `~/.follow-builders/picked.json`，不会再选。用 `node scripts/top-pick.js list` 查看记录。
+- **没有新内容的日子：** 即使当天没有任何建造者更新，也会从存档里推一篇。
+- **关闭：** 在 `~/.follow-builders/config.json` 里设置 `"topPick": false`，或者直接告诉你的 agent。想改挑选标准，把 `top-pick.md` 复制到 `~/.follow-builders/prompts/` 再修改。
 
 ## 隐私
 

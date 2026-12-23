@@ -1,9 +1,9 @@
 name: Generate Feeds
 
+# In this fork the schedule is off: fetching needs X_BEARER_TOKEN and
+# POD2TXT_API_KEY, which the fork doesn't have. Feeds come from upstream via
+# sync-upstream.yml instead. Run manually only if you add those secrets.
 on:
-  schedule:
-    # All feeds (tweets, podcasts, blogs): once daily at 6:17am UTC
-    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       mode:

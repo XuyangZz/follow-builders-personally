@@ -1,0 +1,48 @@
+name: Sync Upstream Feeds and Archive History
+
+# Upstream (zarazhangrui/follow-builders) regenerates its feeds daily at
+# 6:17am UTC. Shortly after, copy them into this fork and append every new
+# item to history/ so nothing is lost when upstream's lookback window moves on.
+# Needs no API keys.
+
+on:
+  schedule:
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Download upstream feeds
+        run: |
+          base=https://raw.githubusercontent.com/zarazhangrui/follow-builders/main
+          for f in feed-x.json feed-podcasts.json feed-blogs.json; do
+            curl -fsSL --retry 3 "$base/$f" -o "/tmp/$f"
+            # Only replace the local copy if the download is valid JSON
+            node -e "JSON.parse(require('fs').readFileSync('/tmp/$f','utf8'))" && mv "/tmp/$f" "$f"
+          done
+
+      - name: Append new items to history
+        run: node scripts/archive-history.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add feed-x.json feed-podcasts.json feed-blogs.json history
+          git diff --cached --quiet || git commit -m "chore: sync upstream feeds and archive history [skip ci]"
+          git push

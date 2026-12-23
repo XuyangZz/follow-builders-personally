@@ -25,6 +25,11 @@
       "default": "daily",
       "description": "How often to deliver the digest"
     },
+    "topPick": {
+      "type": "boolean",
+      "default": true,
+      "description": "Add a daily top pick: the single piece most worth reading across all builders, chosen from today's content and the history archive"
+    },
     "deliveryTime": {
       "type": "string",
       "default": "08:00",
