@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T07:18:47.723Z",
+ "updatedAt": "2026-12-24T14:26:16.303Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2041,6 +2041,16 @@
    "transcriptLength": 39086
   },
   {
+   "id": "podcast:flightcast:01MA51MA3AWSEDE2M8QFGPVQAF",
+   "type": "podcast",
+   "date": "2026-12-24",
+   "name": "AI & I by Every",
+   "title": "How Sahil Lavingia Built an IRS App With Claude",
+   "url": "https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL",
+   "publishedAt": "2026-12-23T14:00:00.000Z",
+   "transcriptLength": 31705
+  },
+  {
    "id": "tweet:2056753169888334312",
    "type": "tweet",
    "date": "2026-05-20",
@@ -2084,6 +2094,21 @@
    "retweets": 5637,
    "replies": 4038,
    "score": 65158
+  },
+  {
+   "id": "tweet:2135841878721589325",
+   "type": "tweet",
+   "date": "2026-12-24",
+   "name": "Sam Altman",
+   "handle": "sama",
+   "text": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.\n\nTo be clear, OpenAI’s commitment to safety does not depend on whether or how governments regulate AI. On our own initiative, we have substantially slowed the rate of our capability improvement to focus on safety and secu",
+   "textLength": 2792,
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "createdAt": "2026-12-23T20:56:00.000Z",
+   "likes": 39361,
+   "retweets": 5006,
+   "replies": 7449,
+   "score": 49373
   },
   {
    "id": "tweet:2095651088502591861",
@@ -3451,6 +3476,21 @@
    "score": 9993
   },
   {
+   "id": "tweet:2135894450614550969",
+   "type": "tweet",
+   "date": "2026-12-24",
+   "name": "Thibault Sottiaux",
+   "handle": "thsottiaux",
+   "text": "Sound on. You can now generate sound for all your animation work, game dev, podcasts, videos, ... or just for fun (generating one for my reset button right now). Things were weirdly silent before. https://t.co/fprRCeE4XY",
+   "textLength": 220,
+   "url": "https://x.com/thsottiaux/status/2135894450614550969",
+   "createdAt": "2026-12-24T00:24:54.000Z",
+   "likes": 9121,
+   "retweets": 434,
+   "replies": 1632,
+   "score": 9989
+  },
+  {
    "id": "tweet:2107565388250874193",
    "type": "tweet",
    "date": "2026-10-07",
@@ -4199,6 +4239,21 @@
    "retweets": 331,
    "replies": 333,
    "score": 7387
+  },
+  {
+   "id": "tweet:2135828725987987575",
+   "type": "tweet",
+   "date": "2026-12-24",
+   "name": "Claude",
+   "handle": "claudeai",
+   "text": "New in Claude widgets on iPhone and Android:\n\n• Ask Claude Opus 5.6 for a style, and get a widget to match\n• Add them to your Lock Screen, Control Center, or the Action button on iPhone\n• Change their settings, like city or °F/°C\n\nUpdate the Claude app to try them. https://t.co/NMjuTSkEhH",
+   "textLength": 289,
+   "url": "https://x.com/claudeai/status/2135828725987987575",
+   "createdAt": "2026-12-23T20:03:44.000Z",
+   "likes": 6736,
+   "retweets": 316,
+   "replies": 254,
+   "score": 7368
   },
   {
    "id": "tweet:2076495156757577895",
@@ -4994,51 +5049,6 @@
    "retweets": 144,
    "replies": 649,
    "score": 5368
-  },
-  {
-   "id": "tweet:2057203171198636251",
-   "type": "tweet",
-   "date": "2026-05-21",
-   "name": "Sam Altman",
-   "handle": "sama",
-   "text": "a general-purpose model solved a major open problem in mathematics.\n\nwe'll be saying this a lot over the coming years, but this is a kinda big milestone.\n\ni'm very excited for AI to greatly extend our understanding of the world, but still, i have complicated feelings today. https://t.co/IpmClBfPKQ",
-   "textLength": 298,
-   "url": "https://x.com/sama/status/2057203171198636251",
-   "createdAt": "2026-05-20T20:53:51.000Z",
-   "likes": 4763,
-   "retweets": 281,
-   "replies": 474,
-   "score": 5325
-  },
-  {
-   "id": "tweet:2054627102922797323",
-   "type": "tweet",
-   "date": "2026-05-13",
-   "name": "Sam Altman",
-   "handle": "sama",
-   "text": "i get some anxiety not using the smartest-available model/settings.\n\nbut sometimes i dont mind if it's really slow.\n\ni wonder if we should focus more on a price/speed tradeoff relative to a price/intelligence tradeoff.",
-   "textLength": 218,
-   "url": "https://x.com/sama/status/2054627102922797323",
-   "createdAt": "2026-05-13T18:17:29.000Z",
-   "likes": 4999,
-   "retweets": 144,
-   "replies": 1793,
-   "score": 5287
-  },
-  {
-   "id": "tweet:2096717905614524491",
-   "type": "tweet",
-   "date": "2026-09-06",
-   "name": "Thibault Sottiaux",
-   "handle": "thsottiaux",
-   "text": "We've made some improvements that improve usage on the long tail for power users of Astra when logged in with your ChatGPT account.\n\nNo change in quality and a pure win that on the long tail can result in up to 3-4X less usage being drawn from the subscription.",
-   "textLength": 261,
-   "url": "https://x.com/thsottiaux/status/2096717905614524491",
-   "createdAt": "2026-09-06T21:51:18.000Z",
-   "likes": 4894,
-   "retweets": 184,
-   "replies": 681,
-   "score": 5262
   }
  ]
 }
