@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T14:26:16.303Z",
+ "updatedAt": "2026-12-25T14:20:24.325Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2049,6 +2049,16 @@
    "url": "https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL",
    "publishedAt": "2026-12-23T14:00:00.000Z",
    "transcriptLength": 31705
+  },
+  {
+   "id": "podcast:01a2a96e-0c78-73ba-b8ea-09837f002c14",
+   "type": "podcast",
+   "date": "2026-12-25",
+   "name": "Latent Space",
+   "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+   "url": "https://www.youtube.com/@LatentSpacePod",
+   "publishedAt": "2026-12-24T19:22:22.000Z",
+   "transcriptLength": 119084
   },
   {
    "id": "tweet:2056753169888334312",
