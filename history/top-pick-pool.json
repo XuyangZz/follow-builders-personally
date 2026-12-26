@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T14:20:24.325Z",
+ "updatedAt": "2026-12-26T13:46:30.621Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2059,6 +2059,16 @@
    "url": "https://www.youtube.com/@LatentSpacePod",
    "publishedAt": "2026-12-24T19:22:22.000Z",
    "transcriptLength": 119084
+  },
+  {
+   "id": "podcast:e99086a2-f9bf-11f1-a9e9-f3ff43f922e4",
+   "type": "podcast",
+   "date": "2026-12-26",
+   "name": "No Priors",
+   "title": "What's Next in AI for 2027? RSI, Biology, Robotics &amp; Cybersecurity",
+   "url": "https://www.youtube.com/watch?v=mWmSEsssR9Y",
+   "publishedAt": "2026-12-17T11:00:00.000Z",
+   "transcriptLength": 36579
   },
   {
    "id": "tweet:2056753169888334312",
