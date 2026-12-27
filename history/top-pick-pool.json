@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T13:46:30.621Z",
+ "updatedAt": "2026-12-27T14:01:59.884Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2071,6 +2071,16 @@
    "transcriptLength": 36579
   },
   {
+   "id": "podcast:01a2998b-bd11-7040-aaf7-4217ccff715f",
+   "type": "podcast",
+   "date": "2026-12-27",
+   "name": "Latent Space",
+   "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+   "url": "https://www.youtube.com/@LatentSpacePod",
+   "publishedAt": "2026-12-26T23:44:20.000Z",
+   "transcriptLength": 95641
+  },
+  {
    "id": "tweet:2056753169888334312",
    "type": "tweet",
    "date": "2026-05-20",
@@ -2909,6 +2919,21 @@
    "retweets": 649,
    "replies": 1936,
    "score": 15578
+  },
+  {
+   "id": "tweet:2136923689232855137",
+   "type": "tweet",
+   "date": "2026-12-27",
+   "name": "Thariq",
+   "handle": "trq212",
+   "text": "a prompt I've been liking to avoid slop:\n\nwhile implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.",
+   "textLength": 249,
+   "url": "https://x.com/trq212/status/2136923689232855137",
+   "createdAt": "2026-12-26T20:34:44.000Z",
+   "likes": 14222,
+   "retweets": 552,
+   "replies": 271,
+   "score": 15326
   },
   {
    "id": "tweet:2067671912038240487",
@@ -5054,21 +5079,6 @@
    "retweets": 118,
    "replies": 335,
    "score": 5440
-  },
-  {
-   "id": "tweet:2039773740586918137",
-   "type": "tweet",
-   "date": "2026-04-03",
-   "name": "Sam Altman",
-   "handle": "sama",
-   "text": "TBPN is my favorite tech show.\n\nWe want them to keep that going and for them to do what they do so well.\n\nI don't expect them to go any easier on us, am sure I'll do my part to help enable that with occasional stupid decisions.",
-   "textLength": 227,
-   "url": "https://x.com/sama/status/2039773740586918137",
-   "createdAt": "2026-04-02T18:35:31.000Z",
-   "likes": 5080,
-   "retweets": 144,
-   "replies": 649,
-   "score": 5368
   }
  ]
 }
