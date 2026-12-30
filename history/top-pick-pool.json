@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T15:28:53.709Z",
+ "updatedAt": "2026-12-30T14:44:20.060Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2079,6 +2079,16 @@
    "url": "https://www.youtube.com/@LatentSpacePod",
    "publishedAt": "2026-12-26T23:44:20.000Z",
    "transcriptLength": 95641
+  },
+  {
+   "id": "podcast:01a2c1c0-c9e7-7d68-8ce3-961d751cd86e",
+   "type": "podcast",
+   "date": "2026-12-30",
+   "name": "Latent Space",
+   "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+   "url": "https://www.youtube.com/@LatentSpacePod",
+   "publishedAt": "2026-12-29T21:57:06.000Z",
+   "transcriptLength": 88355
   },
   {
    "id": "tweet:2056753169888334312",
