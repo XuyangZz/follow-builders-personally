@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T14:44:20.060Z",
+ "updatedAt": "2026-12-31T14:56:30.477Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2091,6 +2091,16 @@
    "transcriptLength": 88355
   },
   {
+   "id": "podcast:01a2c8ba-140d-756e-863e-f0afc52d3bed",
+   "type": "podcast",
+   "date": "2026-12-31",
+   "name": "Latent Space",
+   "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+   "url": "https://www.youtube.com/@LatentSpacePod",
+   "publishedAt": "2026-12-30T22:38:12.000Z",
+   "transcriptLength": 106181
+  },
+  {
    "id": "tweet:2056753169888334312",
    "type": "tweet",
    "date": "2026-05-20",
@@ -2314,6 +2324,21 @@
    "retweets": 1488,
    "replies": 1058,
    "score": 33072
+  },
+  {
+   "id": "tweet:2138488687654748540",
+   "type": "tweet",
+   "date": "2026-12-31",
+   "name": "Thibault Sottiaux",
+   "handle": "thsottiaux",
+   "text": "I want to say that we’re sorry.\n\nThe amount of stuff we shipped in December is something we should have been way more transparent about. Shipping GPT-6.3 Astra, native audio and video understanding, Persistent mode in Codex, Skydive, GPT-Live-1.2 and GPT-Ada all within a couple of weeks was excessive. Whatever our reasons were.\n\nWe gave you 3X the usage on Astra. I then noticed that number was goi",
+   "textLength": 1155,
+   "url": "https://x.com/thsottiaux/status/2138488687654748540",
+   "createdAt": "2026-12-31T04:13:28.000Z",
+   "likes": 28781,
+   "retweets": 1582,
+   "replies": 4043,
+   "score": 31945
   },
   {
    "id": "tweet:2033935276079510011",
@@ -5074,21 +5099,6 @@
    "retweets": 445,
    "replies": 274,
    "score": 5448
-  },
-  {
-   "id": "tweet:2086153754525712706",
-   "type": "tweet",
-   "date": "2026-08-09",
-   "name": "Thibault Sottiaux",
-   "handle": "thsottiaux",
-   "text": "I would love to help, but I don’t work at Anthropic. \n\nIt does seem odd that they would ban your account for using their harness with another model.\n\nAnyone else in the same situation? https://t.co/8cZpmwHBFQ",
-   "textLength": 208,
-   "url": "https://x.com/thsottiaux/status/2086153754525712706",
-   "createdAt": "2026-08-08T18:13:08.000Z",
-   "likes": 5204,
-   "retweets": 118,
-   "replies": 335,
-   "score": 5440
   }
  ]
 }
