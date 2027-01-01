@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T14:56:30.477Z",
+ "updatedAt": "2027-01-01T15:25:57.763Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2101,6 +2101,16 @@
    "transcriptLength": 106181
   },
   {
+   "id": "podcast:01a2ce05-ad66-7654-ad6a-6dc07f7b4612",
+   "type": "podcast",
+   "date": "2027-01-01",
+   "name": "Latent Space",
+   "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+   "url": "https://www.youtube.com/@LatentSpacePod",
+   "publishedAt": "2026-12-31T21:37:40.000Z",
+   "transcriptLength": 59007
+  },
+  {
    "id": "tweet:2056753169888334312",
    "type": "tweet",
    "date": "2026-05-20",
@@ -3179,6 +3189,21 @@
    "retweets": 317,
    "replies": 1698,
    "score": 13224
+  },
+  {
+   "id": "tweet:2138705110570336332",
+   "type": "tweet",
+   "date": "2027-01-01",
+   "name": "Thibault Sottiaux",
+   "handle": "thsottiaux",
+   "text": "On https://t.co/zSr65Ut903\n\nFirst, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.\n\nNow, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code change",
+   "textLength": 1265,
+   "url": "https://x.com/thsottiaux/status/2138705110570336332",
+   "createdAt": "2026-12-31T18:33:28.000Z",
+   "likes": 11913,
+   "retweets": 632,
+   "replies": 1584,
+   "score": 13177
   },
   {
    "id": "tweet:2035025492617961704",
@@ -4891,6 +4916,21 @@
    "score": 6028
   },
   {
+   "id": "tweet:2138763898761490819",
+   "type": "tweet",
+   "date": "2027-01-01",
+   "name": "Amjad Masad",
+   "handle": "amasad",
+   "text": "Watching a 60 Minutes segment on BYD with my 6-year-old. He got so pissed that China was winning by so much that he suggested we start bombing them.\n\nSuddenly I understood how some of our politicians think.",
+   "textLength": 206,
+   "url": "https://x.com/amasad/status/2138763898761490819",
+   "createdAt": "2026-12-31T22:27:04.000Z",
+   "likes": 5534,
+   "retweets": 242,
+   "replies": 274,
+   "score": 6018
+  },
+  {
    "id": "tweet:2033599375256207820",
    "type": "tweet",
    "date": "2026-03-17",
@@ -5069,36 +5109,6 @@
    "retweets": 157,
    "replies": 470,
    "score": 5585
-  },
-  {
-   "id": "tweet:2103567198690349362",
-   "type": "tweet",
-   "date": "2026-09-26",
-   "name": "Sam Altman",
-   "handle": "sama",
-   "text": "There is an extensive and ongoing review related to our agents’ use of internet access during training and evaluation. We’ve been publishing summaries at the link below and will continue to.\n\nWe have not been as fast as we would have liked but we are trying to balance our desire for transparency with gaining a clear understanding from petabytes of agent activity logs, and working with impacted org",
-   "textLength": 717,
-   "url": "https://x.com/sama/status/2103567198690349362",
-   "createdAt": "2026-09-25T19:27:57.000Z",
-   "likes": 4856,
-   "retweets": 311,
-   "replies": 782,
-   "score": 5478
-  },
-  {
-   "id": "tweet:2072681853971001849",
-   "type": "tweet",
-   "date": "2026-07-03",
-   "name": "Claude",
-   "handle": "claudeai",
-   "text": "Announcing Built with Claude: Life Sciences, a global virtual hackathon.\n\nJoin us and @GladstoneInst for a week of researching and building with Claude Science and Claude Code, with a prize pool of $100k in credits. https://t.co/wzrSBHJgeP",
-   "textLength": 239,
-   "url": "https://x.com/claudeai/status/2072681853971001849",
-   "createdAt": "2026-07-02T14:00:37.000Z",
-   "likes": 4558,
-   "retweets": 445,
-   "replies": 274,
-   "score": 5448
   }
  ]
 }
