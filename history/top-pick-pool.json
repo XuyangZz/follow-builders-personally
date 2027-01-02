@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T15:25:57.763Z",
+ "updatedAt": "2027-01-02T14:06:04.985Z",
  "note": "Candidates for the daily top pick. Full content: history/YYYY/MM/DD.json (field \"date\").",
  "items": [
   {
@@ -2109,6 +2109,16 @@
    "url": "https://www.youtube.com/@LatentSpacePod",
    "publishedAt": "2026-12-31T21:37:40.000Z",
    "transcriptLength": 59007
+  },
+  {
+   "id": "podcast:flightcast:01MAFFX2S3PG5C8N812Z371YHP",
+   "type": "podcast",
+   "date": "2027-01-02",
+   "name": "AI & I by Every",
+   "title": "The AI Predictions We Got Right in 2026",
+   "url": "https://www.youtube.com/playlist?list=PLuMcoKK9mKgHtW_o9h5sGO2vXrffKHwJL",
+   "publishedAt": "2026-12-30T14:00:00.000Z",
+   "transcriptLength": 45832
   },
   {
    "id": "tweet:2056753169888334312",
@@ -4646,6 +4656,21 @@
    "score": 6713
   },
   {
+   "id": "tweet:2138949567148433826",
+   "type": "tweet",
+   "date": "2027-01-02",
+   "name": "Guillermo Rauch",
+   "handle": "rauchg",
+   "text": "2027 predictions\n\n▫️ *A lot* of software will be (re)written. Continuously\n\n▫️ We will come out of the other side of the cyberwar much stronger\n\n▫️ Perfect software will become feasible. Unhackable, ultra-fast, bug-free, self-improving\n\n▫️ Enterprises adopt \"personal software\" en masse. SaaS declines in favor of agentic deployment platforms that turn every employee's wish into software, securely\n\n",
+   "textLength": 1878,
+   "url": "https://x.com/rauchg/status/2138949567148433826",
+   "createdAt": "2027-01-01T10:44:51.000Z",
+   "likes": 5729,
+   "retweets": 484,
+   "replies": 537,
+   "score": 6697
+  },
+  {
    "id": "tweet:2061106703446450392",
    "type": "tweet",
    "date": "2026-06-01",
@@ -5094,21 +5119,6 @@
    "retweets": 278,
    "replies": 251,
    "score": 5626
-  },
-  {
-   "id": "tweet:2065468501750649006",
-   "type": "tweet",
-   "date": "2026-06-13",
-   "name": "Thibault Sottiaux",
-   "handle": "thsottiaux",
-   "text": "Heard your (amusing) feedback that it was at times annoying to receive a reset of your Codex usage without warning. \n\nNext time we press the button you will get to choose when it actually applies. Happy codexing. https://t.co/xXiqGijtIP",
-   "textLength": 236,
-   "url": "https://x.com/thsottiaux/status/2065468501750649006",
-   "createdAt": "2026-06-12T16:17:20.000Z",
-   "likes": 5271,
-   "retweets": 157,
-   "replies": 470,
-   "score": 5585
   }
  ]
 }
